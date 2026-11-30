@@ -1,4 +1,5 @@
-FROM nvidia/cuda:12.2.2-cudnn8-devel-ubuntu22.04
+FROM nvidia/cuda:12.9.2-cudnn-devel-ubuntu24.04
+
 
 RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
     curl \
@@ -16,7 +17,6 @@ RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-ins
     libpq-dev \
     libreadline-dev \
     libssl-dev \
-    libsqlite3-dev \
     libffi-dev \
     libcairo2-dev \
     libgirepository1.0-dev \
@@ -46,7 +46,7 @@ RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-ins
     && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
-    
+
 RUN curl -LsSf https://astral.sh/uv/install.sh | sh
 RUN locale-gen "en_US.UTF-8"
 ENV TZ="Europe/Zagreb"
